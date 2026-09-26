@@ -2,14 +2,14 @@
 id: dr0002
 title: Git is the registry for distributing the docs system
 type: decision
-status: accepted
+status: superseded
 owner: engineering
 created: 2026-08-27
-updated: 2026-08-27
+updated: 2026-09-25
 template-version: 1.0.0
 reviewed: true
 supersedes: []
-superseded-by: []
+superseded-by: [dr0010]
 affects: []
 ---
 

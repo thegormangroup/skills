@@ -1,12 +1,14 @@
 ---
 name: docs
-description: Read, write, and maintain this repository's documentation system (requirements, features, decisions, implementation notes, tasks). Use whenever creating or updating any file under docs/, when asked what the application does or why it works a certain way, or before making a code change that affects documented behavior.
-version: 1.0.2
+description: Read, write, and maintain a repository's documentation system (requirements, features, decisions, implementation notes, tasks). Use whenever creating or updating any file under docs/, when asked what the application does or why it works a certain way, or before making a code change that affects documented behavior.
+compatibility: Requires Node 14 or newer, and git
+metadata:
+  version: "2.0.0"
 ---
 
 # The docs system
 
-This repository documents itself in Markdown files with structured frontmatter.
+A repository documents itself in Markdown files with structured frontmatter.
 Everything is version controlled alongside the code.
 
 ## The two-truths rule
@@ -32,29 +34,18 @@ Update the document. Never change code to match an implementation note.
 
 When you cannot tell which applies, stop and ask.
 
-## Folder map
+## Folders are created on write
 
-```
-AGENTS.md                    Always loaded. Non-negotiable rules. Keep it short.
-README.md                    Humans: what this is, install, run, test.
-CONTRIBUTING.md              Humans: workflow, branch and commit conventions.
-CHANGELOG.md                 Per release, bulleted, published to stakeholders.
+There is no scaffolding step. `docs/requirements/`, `docs/features/`,
+`docs/decisions/`, `docs/implementation/`, and `docs/tasks/` each come into
+existence the first time you write a document of that type into them. A
+missing folder means zero documents of that type exists yet, not that
+something failed to install. Create the folder and the file together.
 
-docs/
-  glossary.md                Domain vocabulary. Always read before writing docs.
-  review-lenses.md           Optional. Domain perspectives applied at review.
-  requirements/              Executive intent. Owner: stakeholders.
-  features/            Product detail + acceptance criteria. Owner: product.
-  decisions/                 Append-only "why". Owner: product + engineering.
-  implementation/
-    ti0001-system-overview.md   System map: components, boundaries, data flow.
-    *.md                     Per-area notes. Owner: engineering.
-  tasks/                     Work items for humans and agents.
-
-.agents/
-  skills/docs/       This skill. Centrally owned. Do not edit locally.
-  skills/*/                  Local skills.
-```
+The same is true of `docs/glossary.md` and an optional `docs/review-lenses.md`:
+create either the first time a term or a lens is actually needed. Do not
+pre-create empty files or folders to hold a place — an empty placeholder just
+goes stale.
 
 ## Document types
 
@@ -199,19 +190,42 @@ Additional fields by type:
 | implementation | `describes: [path, …]`, `verified-at: <commit sha>` |
 | task | `agent-ready: bool`, `scope: [path, …]`, `blocked-by: […]`, `relates-to: […]` |
 
+## Templates
+
+Copy the matching file from this skill's `assets/` directory when creating a
+new document; do not improvise the structure. One template per type:
+`requirement.md`, `feature.md`, `decision.md`, `implementation.md`, `task.md`.
+
 ## Querying without burning context
 
-**Do not read documents to find documents.** Run:
+**Do not read documents to find documents.** Run, from anywhere inside the
+project (these scripts locate the repository root themselves):
 
 ```
-node .agents/skills/docs/scripts/docs-index.cjs --type feature --status active
-node .agents/skills/docs/scripts/docs-index.cjs --id fs0014
-node .agents/skills/docs/scripts/docs-index.cjs --grep "invit"
-node .agents/skills/docs/scripts/docs-index.cjs --refs br0003
+node <path-to-this-skill>/scripts/docs-index.cjs --type feature --status active
+node <path-to-this-skill>/scripts/docs-index.cjs --id fs0014
+node <path-to-this-skill>/scripts/docs-index.cjs --grep "invit"
+node <path-to-this-skill>/scripts/docs-index.cjs --refs br0003
 ```
 
 The index reads frontmatter and titles only. Open full files only when you need
 the body.
+
+## Validating
+
+```
+node <path-to-this-skill>/scripts/docs-lint.cjs
+node <path-to-this-skill>/scripts/docs-lint.cjs --strict
+```
+
+Exits non-zero on structural errors: missing or malformed frontmatter, missing
+required fields, duplicate identifiers, a cross-reference to an identifier that
+does not exist, a task marked `agent-ready` without scope or done-when
+criteria, and a superseded decision that does not name its replacement.
+Warnings — an acceptance criterion with no test, an implementation note whose
+described paths changed since `verified-at`, an outdated `template-version`, a
+document with `reviewed: false` — are reported and do not fail the build unless
+`--strict` is passed.
 
 ## Definition of done
 
@@ -237,11 +251,31 @@ Backfill on touch. Do not bulk generate. If you modify an area with no
 implementation note, write one for that area only, mark `reviewed: false`, and
 say so in the pull request.
 
+## Retrofitting an existing, undocumented application
+
+The obvious move is to point an agent at a mature codebase and say "document
+it." Do not. That produces a hundred fluent, plausible, unverified documents
+that no human reads, and within a month the corpus is simultaneously
+authoritative-looking and wrong — strictly worse than having nothing, because
+an absent document sends an agent to the code while a wrong one does not.
+
+Two rules govern a retrofit:
+
+1. **Descriptive first, normative later.** Implementation notes can be derived
+   from code and machine-verified against it. Requirements and features cannot
+   — they encode intent that is not in the repository. An agent writing a
+   requirement from code alone is guessing at what the business wanted, and its
+   guess will read exactly as confident as the truth. Wait for a person to
+   state the intent.
+2. **Breadth before depth, then depth only on touch.** Get a thin, honest layer
+   of implementation notes over the whole system, each marked
+   `reviewed: false`. Then deepen an area only when you are already working
+   in it.
+
 ## Never
 
 - Never bulk reformat documents to a new template version. Migrate on touch.
 - Never delete a decision record.
 - Never write acceptance criteria into a requirement.
 - Never put code snippets or line numbers in any document.
-- Never edit files under `.agents/skills/docs/` — they are overwritten
-  on sync. Propose changes upstream.
+- Never bulk generate requirements or features from an existing codebase.

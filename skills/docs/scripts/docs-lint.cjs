@@ -68,7 +68,7 @@ const PREFIX = {
 // dependency and build directories of every stack this is likely to meet;
 // add your own here rather than in the walker.
 const CODE_SKIP = new Set([
-  '.git', 'docs', '.agents',
+  '.git', 'docs', '.agents', 'skills',
   'node_modules', 'bower_components',              // javascript
   'vendor', 'bootstrap', 'storage',                // php / composer / laravel
   '.venv', 'venv', '__pycache__',                  // python
