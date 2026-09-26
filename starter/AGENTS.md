@@ -45,8 +45,8 @@ drafts and say so when you rely on them.
 ## Writing documents
 
 Read `.agents/skills/docs/SKILL.md` before creating or editing anything
-under `docs/` or `.agents/tasks/`. Templates are in that skill's
-`templates/` directory. Copy the template; do not improvise the structure.
+under `docs/`. Templates are in that skill's `templates/` directory.
+Copy the template; do not improvise the structure.
 
 Never edit anything under `.agents/skills/docs/` — it is replaced
 wholesale on sync.

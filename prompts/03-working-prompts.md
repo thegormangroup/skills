@@ -36,7 +36,7 @@ Short, reusable. Paste as-is.
 
 ## Close a task
 
-> Update `.agents/tasks/tkNNNN-*.md`: set `status: closed`, refresh
+> Update `docs/tasks/tkNNNN-*.md`: set `status: closed`, refresh
 > `updated`, tick the done-when boxes, and append a short note on anything that
 > turned out differently from the plan.
 >
@@ -52,7 +52,7 @@ Short, reusable. Paste as-is.
 Run this yourself, then set `agent-ready: true` by hand. An agent must never
 set it.
 
-> Review `.agents/tasks/tkNNNN-*.md` for whether an agent could complete it
+> Review `docs/tasks/tkNNNN-*.md` for whether an agent could complete it
 > with no human present. Report:
 >
 > 1. Is the goal unambiguous, or does it depend on judgement calls I have not
@@ -72,7 +72,7 @@ set it.
 
 For scheduled or triggered agent work. This is the prompt the runner uses.
 
-> Work `.agents/tasks/tkNNNN-*.md`.
+> Work `docs/tasks/tkNNNN-*.md`.
 >
 > Hard boundaries:
 > - Modify only paths listed in the task's `scope`. You may read anything.

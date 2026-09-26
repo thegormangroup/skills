@@ -18,7 +18,7 @@ const path = require('path');
 
 const CURRENT_TEMPLATE_VERSION = '1.0.0';
 
-const ROOTS = ['docs', '.agents/tasks'];
+const ROOTS = ['docs'];
 
 const SKIP_DIRS = new Set([
   '.git', 'node_modules', 'vendor', 'dist', 'build', '.venv', 'venv',

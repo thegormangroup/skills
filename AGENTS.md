@@ -10,7 +10,7 @@ that uses it. Read this before changing anything here.
 | `skill/` | The system. Vendored into applications at `.agents/skills/docs/` by `sync.sh`. Changing anything here changes every application that syncs. |
 | `starter/` | Files copied into an application **once**, at install. Applications own their copies afterwards. Changing these affects only future installs. |
 | `prompts/` | For a person to read and paste. Never copied into an application. |
-| `docs/` | This repository's own decision records, under its own rules. |
+| `docs/` | This repository's own decision records and tasks, under its own rules. |
 
 ## This repository follows its own rules
 

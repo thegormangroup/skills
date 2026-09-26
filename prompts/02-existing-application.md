@@ -49,8 +49,8 @@ is the entire trust mechanism. Do not flip it in bulk.
 >
 > Then copy only these from `/tmp/pdc/starter` — skip any that already exist and
 > show me the difference instead:
-> `AGENTS.md`, `docs/README.md`, the four `docs/*/README.md` files,
-> `docs/glossary.md`, `docs/review-lenses.md`, `.agents/tasks/README.md`,
+> `AGENTS.md`, `docs/README.md`, the five `docs/*/README.md` files,
+> `docs/glossary.md`, `docs/review-lenses.md`,
 > `.github/pull_request_template.md`, `.github/workflows/docs-lint.yml`,
 > `docs/decisions/dr0001-adopt-docs-system.md`.
 >

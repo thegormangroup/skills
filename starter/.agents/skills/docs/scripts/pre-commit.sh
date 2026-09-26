@@ -20,7 +20,7 @@ fi
 
 # Nudge, never block: code changed with no documentation touched.
 CODE=$(git diff --cached --name-only | grep -Ev '^(docs/|\.agents/|.*\.md$)' | head -n1)
-DOCS=$(git diff --cached --name-only | grep -E '^(docs/|\.agents/tasks/)' | head -n1)
+DOCS=$(git diff --cached --name-only | grep -E '^docs/' | head -n1)
 if [ -n "$CODE" ] && [ -z "$DOCS" ]; then
   echo "Note: this commit changes code but no documentation."
   echo "If that is correct, carry on. If not, see the definition of done in AGENTS.md."

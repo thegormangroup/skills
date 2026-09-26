@@ -28,7 +28,6 @@ starter/                     Copied into a repository on first install.
   CONTRIBUTING.md
   CHANGELOG.md
   .agents/docs.lock          source= and ref=. Survives sync.
-  .agents/tasks/README.md
   .github/pull_request_template.md
   .github/workflows/docs-lint.yml
   docs/README.md
@@ -40,6 +39,7 @@ starter/                     Copied into a repository on first install.
   docs/decisions/dr0001-adopt-docs-system.md
   docs/implementation/README.md
   docs/implementation/ti0001-system-overview.md
+  docs/tasks/README.md
 
 prompts/                     Paste into any agent, any tool.
   00-publish.md   Set up the central repository and versioning.

@@ -10,12 +10,13 @@ and the templates.
 | `features/` | Feature detail and acceptance criteria | Product | Yes |
 | `decisions/` | Append-only record of why | Product + engineering | Yes |
 | `implementation/` | What the code does and where it lives | Engineering | No — code wins |
+| `tasks/` | Work items for people and agents | Whoever owns the work | n/a |
 
 Also here:
 
 - `glossary.md` — domain vocabulary. One term, one definition, used everywhere.
 - `review-lenses.md` — optional. Domain perspectives applied during review.
-- `implementation/overview.md` — the system map.
+- `implementation/ti0001-system-overview.md` — the system map.
 
 ## Finding something
 

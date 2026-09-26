@@ -1,7 +1,7 @@
 ---
 name: docs
-description: Read, write, and maintain this repository's documentation system (requirements, features, decisions, implementation notes, tasks). Use whenever creating or updating any file under docs/ or .agents/tasks/, when asked what the application does or why it works a certain way, or before making a code change that affects documented behavior.
-version: 1.0.1
+description: Read, write, and maintain this repository's documentation system (requirements, features, decisions, implementation notes, tasks). Use whenever creating or updating any file under docs/, when asked what the application does or why it works a certain way, or before making a code change that affects documented behavior.
+version: 1.0.2
 ---
 
 # The docs system
@@ -49,11 +49,11 @@ docs/
   implementation/
     ti0001-system-overview.md   System map: components, boundaries, data flow.
     *.md                     Per-area notes. Owner: engineering.
+  tasks/                     Work items for humans and agents.
 
 .agents/
   skills/docs/       This skill. Centrally owned. Do not edit locally.
   skills/*/                  Local skills.
-  tasks/                     Work items for humans and agents.
 ```
 
 ## Document types
@@ -124,7 +124,7 @@ human or agent last confirmed the note matches the code, and `describes`: the
 paths it covers. Lint compares the last commit touching those paths against
 `verified-at` and flags drift.
 
-### Tasks — `.agents/tasks/tk0000-slug.md`
+### Tasks — `docs/tasks/tk0000-slug.md`
 
 One file per task. Status is a frontmatter field; **never move files between
 folders** — that breaks every inbound link.

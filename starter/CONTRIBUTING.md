@@ -7,7 +7,7 @@ Read `AGENTS.md`. It applies to people too — it is just shorter than this file
 ## Workflow
 
 1. There is a task file for the work, or you create one:
-   `.agents/tasks/tkNNNN-slug.md`.
+   `docs/tasks/tkNNNN-slug.md`.
 2. Branch. Reference the task identifier in the branch name and in every commit
    message, for example `tk0042: expire stale invites`.
 3. Do the work.
@@ -34,6 +34,7 @@ one for that area only. Do not bulk generate.
 | How the code works | `docs/implementation/`, and set `verified-at` |
 | A domain word | `docs/glossary.md` |
 | Anything user visible | `CHANGELOG.md` under Unreleased |
+| A work item | `docs/tasks/` |
 
 ## Reviewing
 
