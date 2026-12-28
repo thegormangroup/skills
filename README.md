@@ -6,30 +6,26 @@ A catalog of agent skills, installed with the [`skills`](https://skills.sh/) com
 
 ```
 skills/
-  docs/                       Read, write, and maintain a repository's
-                              documentation system: requirements, features,
-                              decisions, implementation notes, tasks.
-
-docs/                         This repository's own decision records and
-                              tasks, kept under the docs skill's own rules.
+  docs/ Read, write, and maintain a repository's documentation system: requirements, features, decisions, implementation notes, tasks.
+docs/   This repository dog-foods its docs skill.
 ```
 
 ## Install
 
-```
-npx skills add thegormangroup/skills --skill docs
-```
-
-Update later with:
+Install with `skills add` (see [docs](https://github.com/vercel-labs/skills/blob/HEAD/docs/commands.md#skills-add) for more detail; `--yes` bypasses confirmation prompts and uses good defaults, including auto-detecting your agent and symlinking the skills folder for it):
 
 ```
-npx skills update docs
+# Install all
+npx skills add thegormangroup/skills --yes
+
+# Or choose one skill
+npx skills add thegormangroup/skills --skill docs --yes
 ```
 
-Every valid skill in this repository, not just `docs`, installs with:
+Update all skills in your project with:
 
 ```
-npx skills add thegormangroup/skills --all
+npx skills update
 ```
 
 ## The docs skill

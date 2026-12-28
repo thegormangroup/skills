@@ -20,7 +20,8 @@
  *
  * Warnings (reported, do not fail):
  *   acceptance criterion with no test referencing it
- *   implementation note whose described paths changed after verified-at
+ *   implementation note whose described paths changed after the note did
+ *   implementation note still carrying the obsolete verified-at field
  *   document on an outdated template version
  *   document with reviewed: false
  *   requirement with no features, feature with no requirement
@@ -44,7 +45,7 @@ const REQUIRED_BY_TYPE = {
   requirement: ['satisfied-by'],
   feature: ['implements'],
   decision: ['supersedes', 'superseded-by'],
-  implementation: ['describes', 'verified-at'],
+  implementation: ['describes'],
   task: ['agent-ready', 'scope'],
 };
 
@@ -243,34 +244,44 @@ function main() {
     }
   }
 
+  // Implementation-note staleness (dr0011). A note is current when no
+  // described path has changed since the note itself last changed. Editing
+  // the note in the same commit as the code counts as verifying it.
+  const inGit = git(['rev-parse', '--is-inside-work-tree'], root) === 'true';
+  const dirty = (p) => Boolean(git(['status', '--porcelain', '--', p], root));
+
   for (const d of docs) {
     if (String(d.type || '').toLowerCase() !== 'implementation') continue;
-    const verified = String(d['verified-at'] || '').trim();
     const paths = list(d.describes);
 
+    if (Object.prototype.hasOwnProperty.call(d, 'verified-at')) {
+      warn(d, 'verified-at is no longer used (dr0011); remove it');
+    }
     if (!paths.length) {
-      warn(d, "describes no paths — staleness cannot be checked; fill in 'describes' "
-        + "and 'verified-at'");
+      warn(d, "describes no paths; staleness cannot be checked until 'describes' is filled in");
       continue;
     }
-    if (!verified) {
-      err(d, 'describes paths but verified-at is empty');
-      continue;
-    }
-    if (git(['cat-file', '-e', `${verified}^{commit}`], root) === null) {
-      warn(d, `verified-at ${verified.slice(0, 12)} is not a commit in this repository`);
-      continue;
-    }
-    for (const p of paths) {
-      if (!fs.existsSync(path.join(root, p))) {
-        err(d, `describes missing path: ${p}`);
-        continue;
-      }
-      const since = git(['log', '--format=%H', `${verified}..HEAD`, '--', p], root);
+
+    const present = paths.filter((p) => {
+      if (fs.existsSync(path.join(root, p))) return true;
+      err(d, `describes missing path: ${p}`);
+      return false;
+    });
+
+    // An uncommitted edit to the note means it is being updated alongside
+    // whatever changed; nothing to compare against yet.
+    if (!inGit || dirty(d.path)) continue;
+    const noteCommit = git(['log', '-1', '--format=%H', '--', d.path], root);
+    if (!noteCommit) continue;
+
+    for (const p of present) {
+      const since = git(['log', '--format=%H', `${noteCommit}..HEAD`, '--', p], root);
       if (since) {
         const count = since.split('\n').filter(Boolean).length;
-        warn(d, `${p} has ${count} commit(s) since verified-at ${verified.slice(0, 8)} `
-          + '— re-verify and update the field');
+        warn(d, `${p} has ${count} commit(s) since this note last changed; re-verify the note`);
+      }
+      if (dirty(p)) {
+        warn(d, `${p} has uncommitted changes and this note does not; re-verify the note`);
       }
     }
   }

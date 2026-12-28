@@ -3,7 +3,7 @@ name: docs
 description: Read, write, and maintain a repository's documentation system (requirements, features, decisions, implementation notes, tasks). Use whenever creating or updating any file under docs/, when asked what the application does or why it works a certain way, or before making a code change that affects documented behavior.
 compatibility: Requires Node 14 or newer, and git
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # The docs system
@@ -110,10 +110,7 @@ Present tense, engineer to engineer, scannable. What the code does now and where
 it lives. Names files, classes, and functions. **No code snippets, no line
 numbers** — both rot within days.
 
-Every implementation note carries `verified-at`: the commit hash at which a
-human or agent last confirmed the note matches the code, and `describes`: the
-paths it covers. Lint compares the last commit touching those paths against
-`verified-at` and flags drift.
+Every implementation note carries `describes`: the paths it covers. Changing the note is the act of verifying it. Lint flags a note when any described path has a commit after the note's own last commit, or has uncommitted changes while the note does not. Commit a code change and its note update together; nothing else to record.
 
 ### Tasks — `docs/tasks/tk0000-slug.md`
 
@@ -187,7 +184,7 @@ Additional fields by type:
 | requirement | `satisfied-by: [fs…]` |
 | feature | `implements: [br…]`, `relates-to: […]` |
 | decision | `supersedes: […]`, `superseded-by: […]`, `affects: […]` |
-| implementation | `describes: [path, …]`, `verified-at: <commit sha>` |
+| implementation | `describes: [path, …]` |
 | task | `agent-ready: bool`, `scope: [path, …]`, `blocked-by: […]`, `relates-to: […]` |
 
 ## Templates
@@ -223,7 +220,7 @@ required fields, duplicate identifiers, a cross-reference to an identifier that
 does not exist, a task marked `agent-ready` without scope or done-when
 criteria, and a superseded decision that does not name its replacement.
 Warnings — an acceptance criterion with no test, an implementation note whose
-described paths changed since `verified-at`, an outdated `template-version`, a
+described paths changed since the note did, an outdated `template-version`, a
 document with `reviewed: false` — are reported and do not fail the build unless
 `--strict` is passed.
 
@@ -236,8 +233,8 @@ A change is not complete until every applicable line is true:
    decision record is written changing the intent.
 3. Affected feature documents are updated, including acceptance criteria.
 4. New or changed acceptance criteria have tests tagged with the criterion id.
-5. Affected implementation notes are updated, with `verified-at` set to the new
-   commit.
+5. Affected implementation notes are re-verified and updated, in the same commit
+   as the code.
 6. Any non-obvious choice or rejected alternative is captured in a decision
    record.
 7. New domain vocabulary is added to `docs/glossary.md`.

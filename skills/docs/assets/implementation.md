@@ -9,7 +9,6 @@ updated: YYYY-MM-DD
 template-version: 1.0.0
 reviewed: false
 describes: []            # [src/path/, src/other/file.ext, ...]
-verified-at:             # commit sha at which this was last checked against code
 relates-to: []           # [fs0000, dr0000, ...]
 ---
 

@@ -42,5 +42,5 @@ Specific things to watch:
 
 - Does anyone actually write decision records without being forced to?
 - Is the criteria-to-test check producing useful warnings or noise?
-- Does `verified-at` get updated, or does everyone ignore the staleness warning?
+- Do implementation notes get updated with their code, or does everyone ignore the staleness warning?
 - Is `AGENTS.md` still short enough to be worth loading every turn?
