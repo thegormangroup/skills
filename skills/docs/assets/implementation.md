@@ -4,8 +4,8 @@ title:
 type: implementation
 status: active           # active | retired
 owner: engineering
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
+created: YYYY-MM-DD HH:MM
+updated: YYYY-MM-DD HH:MM
 template-version: 1.0.0
 reviewed: false
 describes: []            # [src/path/, src/other/file.ext, ...]

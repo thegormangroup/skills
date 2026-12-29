@@ -4,8 +4,8 @@ title:
 type: task
 status: idea             # idea | backlog | ready | in-progress | blocked | closed | dropped
 owner:
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
+created: YYYY-MM-DD HH:MM
+updated: YYYY-MM-DD HH:MM
 template-version: 1.0.0
 reviewed: false
 agent-ready: false       # only a human may set this to true

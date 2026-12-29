@@ -3,7 +3,7 @@ name: docs
 description: Read, write, and maintain a repository's documentation system (requirements, features, decisions, implementation notes, tasks). Use whenever creating or updating any file under docs/, when asked what the application does or why it works a certain way, or before making a code change that affects documented behavior.
 compatibility: Requires Node 14 or newer, and git
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # The docs system
@@ -167,12 +167,14 @@ title: Account invitations
 type: feature
 status: active
 owner: product
-created: 2026-08-25
-updated: 2026-08-25
+created: 2026-08-25 09:12
+updated: 2026-08-25 16:40
 template-version: 1.0.1
 reviewed: false
 ---
 ```
+
+`created` and `updated` are local time, 24-hour. Get the current value from `date '+%Y-%m-%d %H:%M'`; never guess the time. If an existing document has only a date, add the time to `updated` the next time you change the document, and leave `created` as it is.
 
 `reviewed: false` means no human has read this. Agents must treat unreviewed
 documents as drafts and say so when citing them.

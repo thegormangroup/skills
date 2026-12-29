@@ -4,6 +4,12 @@ Changes to the skills published from this catalog. Each skill also carries
 its own `metadata.version` in its `SKILL.md`; this file is the human-readable
 history across all of them.
 
+## docs v2.2.0
+
+### Changed
+
+- `created` and `updated` are 24-hour datetime: `YYYY-MM-DD HH:MM` (was only date). Existing date-only values are still valid.
+
 ## docs v2.1.0
 
 ### Changed

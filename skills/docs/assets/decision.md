@@ -4,8 +4,8 @@ title:
 type: decision
 status: proposed         # proposed | accepted | rejected | superseded
 owner:
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
+created: YYYY-MM-DD HH:MM
+updated: YYYY-MM-DD HH:MM
 template-version: 1.0.0
 reviewed: false
 supersedes: []           # [dr0000, ...]
